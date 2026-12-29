@@ -30,6 +30,14 @@
       "ngo-eg": {
         "threshold": 6.0,
         "topic_dedup": true
+      },
+      "jobs-eg": {
+        "threshold": 6.0,
+        "topic_dedup": true
+      },
+      "grants": {
+        "threshold": 6.0,
+        "topic_dedup": true
       }
     }
   },
@@ -37,6 +45,12 @@
     "icon_style": "emoji"
   },
   "sources": {
+    "hackernews": {
+      "enabled": false,
+      "fetch_top_stories": 0,
+      "min_score": 0,
+      "profile": "ngo-eg"
+    },
     "rss": [
       {
         "name": "الشروق - مصر",
@@ -63,37 +77,90 @@
         "content_extractor": "trafilatura"
       },
       {
+        "name": "Enterprise Egypt",
+        "url": "https://enterprise.news/feed/",
+        "enabled": true,
+        "category": "economy-en",
+        "profile": "ngo-eg"
+      },
+      {
+        "name": "ReliefWeb - تقارير مصر",
+        "url": "https://reliefweb.int/updates/rss.xml?advanced-search=%28PC68%29",
+        "enabled": true,
+        "category": "reports",
+        "profile": "ngo-eg"
+      },
+      {
+        "name": "ReliefWeb - وظائف مصر",
+        "url": "https://reliefweb.int/jobs/rss.xml?advanced-search=%28PC68%29",
+        "enabled": true,
+        "category": "jobs",
+        "profile": "jobs-eg"
+      },
+      {
+        "name": "وظائف مؤسسات مصرية",
+        "url": "https://news.google.com/rss/search?q=%28%D8%B3%D8%A7%D9%88%D9%8A%D8%B1%D8%B3%20OR%20%22%D9%85%D8%B5%D8%B1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%22%20OR%20%D8%AF%D8%B1%D9%88%D8%A8%20OR%20%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20OR%20%D8%A3%D9%88%D8%B1%D9%85%D8%A7%D9%86%20OR%20%D8%A8%D9%87%D9%8A%D8%A9%20OR%2057357%20OR%20%22%D8%A3%D9%87%D9%84%20%D9%85%D8%B5%D8%B1%22%20OR%20%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D8%AD%D9%8A%20OR%20%D9%81%D8%A7%D8%B1%D8%AF%D9%8A%29%20%28%D9%88%D8%B8%D8%A7%D8%A6%D9%81%20OR%20%22%D9%81%D8%B1%D8%B5%20%D8%B9%D9%85%D9%84%22%20OR%20%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%29%20when%3A3d&hl=ar&gl=EG&ceid=EG:ar",
+        "enabled": true,
+        "category": "jobs-institutions",
+        "profile": "jobs-eg"
+      },
+      {
+        "name": "وظائف منظمات في مصر",
+        "url": "https://news.google.com/rss/search?q=%D9%88%D8%B8%D8%A7%D8%A6%D9%81%20%28%D9%85%D9%86%D8%B8%D9%85%D8%A9%20OR%20%D9%85%D8%A4%D8%B3%D8%B3%D8%A9%20OR%20%D8%AC%D9%85%D8%B9%D9%8A%D8%A9%20OR%20%22%D8%A7%D9%84%D9%85%D9%86%D8%B8%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A%D8%A9%22%29%20%D9%85%D8%B5%D8%B1%20when%3A2d&hl=ar&gl=EG&ceid=EG:ar",
+        "enabled": true,
+        "category": "jobs-news",
+        "profile": "jobs-eg"
+      },
+      {
         "name": "FundsforNGOs",
         "url": "https://fundsforngos.org/feed/",
         "enabled": true,
         "category": "grants",
-        "profile": "ngo-eg",
+        "profile": "grants",
         "content_extractor": "trafilatura"
+      },
+      {
+        "name": "منح الجمعيات الأهلية",
+        "url": "https://news.google.com/rss/search?q=%28%D9%85%D9%86%D8%AD%20OR%20%D8%AA%D9%85%D9%88%D9%8A%D9%84%29%20%28%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D9%8A%D8%A7%D8%AA%20OR%20%22%D8%A7%D9%84%D9%85%D8%AC%D8%AA%D9%85%D8%B9%20%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%22%20OR%20%22%D9%85%D9%86%D8%B8%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AC%D8%AA%D9%85%D8%B9%20%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%22%29%20when%3A3d&hl=ar&gl=EG&ceid=EG:ar",
+        "enabled": true,
+        "category": "grants-ar",
+        "profile": "grants"
       }
-    ],
-    "google_news": {
-      "enabled": true,
-      "query": "الجمعيات الأهلية",
-      "language": "ar",
-      "country": "EG",
-      "max_results": 10,
-      "category": "ngo",
-      "profile": "ngo-eg"
-    },
-    "hackernews": {
-      "enabled": false,
-      "fetch_top_stories": 0,
-      "min_score": 0,
-      "profile": "ngo-eg"
-    }
+    ]
   },
   "collection": {
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 4,
+    "max_items": 6,
+    "group_by": "profile",
     "profile_order": [
+      "jobs-eg",
+      "grants",
       "ngo-eg"
-    ]
+    ],
+    "category_groups": {
+      "jobs": {
+        "name": "وظائف",
+        "limit": 2,
+        "categories": [
+          "jobs-eg"
+        ]
+      },
+      "grants": {
+        "name": "منح",
+        "limit": 2,
+        "categories": [
+          "grants"
+        ]
+      },
+      "news": {
+        "name": "أخبار",
+        "limit": 2,
+        "categories": [
+          "ngo-eg"
+        ]
+      }
+    }
   }
 }
