@@ -56,7 +56,16 @@ jobs:
 
       - name: Prepare GitHub Actions config
         if: steps.gate.outputs.run == 'true'
-        run: cp data/config.github.json data/config.json
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$GEMINI_API_KEY" ]; then
+            echo "Using Gemini as the primary model (GEMINI_API_KEY is set)"
+            cp data/config.gemini.json data/config.json
+          else
+            echo "Using Groq (no GEMINI_API_KEY set)"
+            cp data/config.github.json data/config.json
+          fi
 
       - name: Check Groq connectivity
         if: steps.gate.outputs.run == 'true'
@@ -90,6 +99,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: uv run horizon --hours 24
 
       - name: Set current date as environment variable
