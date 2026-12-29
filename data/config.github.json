@@ -1,0 +1,89 @@
+{
+  "ai": {
+    "models": [
+      {
+        "provider": "openai",
+        "model": "openai/gpt-oss-120b",
+        "base_url": "https://api.groq.com/openai/v1",
+        "api_key_env": "GROQ_API_KEY"
+      },
+      {
+        "provider": "openai",
+        "model": "openai/gpt-oss-20b",
+        "base_url": "https://api.groq.com/openai/v1",
+        "api_key_env": "GROQ_API_KEY"
+      }
+    ],
+    "temperature": 0.2,
+    "max_tokens": 3000,
+    "languages": ["ar"],
+    "throttle_sec": 2,
+    "analysis_concurrency": 1,
+    "enrichment_concurrency": 1
+  },
+  "processing": {
+    "profiles_dir": "profiles",
+    "default_profile": "ngo-eg",
+    "profile_settings": {
+      "ngo-eg": {
+        "threshold": 6.0,
+        "topic_dedup": true
+      }
+    }
+  },
+  "display": {
+    "icon_style": "emoji"
+  },
+  "sources": {
+    "rss": [
+      {
+        "name": "الشروق - مصر",
+        "url": "https://www.shorouknews.com/egypt/rss",
+        "enabled": true,
+        "category": "egypt",
+        "profile": "ngo-eg",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "البورصة",
+        "url": "https://www.alborsaanews.com/rss",
+        "enabled": true,
+        "category": "economy",
+        "profile": "ngo-eg",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "مدى مصر",
+        "url": "https://www.madamasr.com/feed/",
+        "enabled": true,
+        "category": "policy",
+        "profile": "ngo-eg",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "FundsforNGOs",
+        "url": "https://fundsforngos.org/feed/",
+        "enabled": true,
+        "category": "grants",
+        "profile": "ngo-eg",
+        "content_extractor": "trafilatura"
+      }
+    ],
+    "google_news": {
+      "enabled": true,
+      "query": "الجمعيات الأهلية",
+      "language": "ar",
+      "country": "EG",
+      "max_results": 30,
+      "category": "ngo",
+      "profile": "ngo-eg"
+    }
+  },
+  "collection": {
+    "time_window_hours": 24
+  },
+  "digest": {
+    "max_items": 7,
+    "profile_order": ["ngo-eg"]
+  }
+}

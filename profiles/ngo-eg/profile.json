@@ -1,0 +1,37 @@
+{
+  "id": "ngo-eg",
+  "name": "Egyptian NGO sector",
+  "display_names": {
+    "ar": "القطاع الأهلي والتنموي في مصر"
+  },
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "content": {
+    "analysis_max_chars": 1500,
+    "enrichment_max_chars": 6000,
+    "sampling": "prefix"
+  },
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {
+        "id": "summary",
+        "type": "section",
+        "tools": [],
+        "primary": true
+      },
+      {
+        "id": "eligibility_deadline",
+        "type": "section",
+        "tools": [],
+        "optional": true
+      },
+      {
+        "id": "impact",
+        "type": "section",
+        "tools": [],
+        "optional": true
+      }
+    ]
+  }
+}

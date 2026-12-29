@@ -1,0 +1,84 @@
+name: Daily brief
+
+on:
+  schedule:
+    # Egypt is UTC+2 in winter and UTC+3 in summer. Two triggers fire and the
+    # first step keeps only the one that lands at 07:00 in Cairo.
+    - cron: '0 4 * * *'
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: daily-brief
+  cancel-in-progress: false
+
+jobs:
+  daily-summary:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Keep only the 07:00 Cairo run
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            H=$(TZ=Africa/Cairo date +%H)
+            echo "Cairo hour now: $H"
+            if [ "$H" = "07" ]; then
+              echo "run=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "run=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout code
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        if: steps.gate.outputs.run == 'true'
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.26"
+
+      - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
+        run: uv sync
+
+      - name: Prepare GitHub Actions config
+        if: steps.gate.outputs.run == 'true'
+        run: cp data/config.github.json data/config.json
+
+      - name: Run Horizon
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: uv run horizon --hours 24
+
+      - name: Set current date as environment variable
+        if: steps.gate.outputs.run == 'true'
+        run: echo "DATE=$(date +'%Y-%m-%d')" >> $GITHUB_ENV
+
+      - name: Prepare monthly language indexes
+        if: steps.gate.outputs.run == 'true'
+        run: bash scripts/pages-language-index.sh --include-published
+
+      - name: Deploy to GitHub Pages
+        if: steps.gate.outputs.run == 'true'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs
+          keep_files: true
+          commit_message: "Daily brief: ${{ env.DATE }}"
+          publish_branch: gh-pages
+          enable_jekyll: true
