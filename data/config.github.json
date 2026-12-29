@@ -77,13 +77,6 @@
         "content_extractor": "trafilatura"
       },
       {
-        "name": "ReliefWeb - تقارير مصر",
-        "url": "https://reliefweb.int/updates/rss.xml?advanced-search=%28PC68%29",
-        "enabled": true,
-        "category": "reports",
-        "profile": "ngo-eg"
-      },
-      {
         "name": "ReliefWeb - وظائف مصر",
         "url": "https://reliefweb.int/jobs/rss.xml?advanced-search=%28PC68%29",
         "enabled": true,
@@ -132,7 +125,7 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 8,
+    "max_items": 10,
     "group_by": "profile",
     "profile_order": [
       "jobs-eg",
@@ -144,14 +137,14 @@
     "category_groups": {
       "jobs": {
         "name": "وظائف",
-        "limit": 2,
+        "limit": 3,
         "categories": [
           "jobs-eg"
         ]
       },
       "grants": {
         "name": "منح",
-        "limit": 2,
+        "limit": 3,
         "categories": [
           "grants"
         ]
@@ -165,14 +158,14 @@
       },
       "policy": {
         "name": "تشريعات",
-        "limit": 1,
+        "limit": 2,
         "categories": [
           "policy-eg"
         ]
       },
       "news": {
         "name": "أخبار القطاع",
-        "limit": 2,
+        "limit": 3,
         "categories": [
           "ngo-eg"
         ]
