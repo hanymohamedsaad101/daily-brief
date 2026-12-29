@@ -3,7 +3,12 @@
     "models": [
       {
         "provider": "gemini",
-        "model": "gemini-flash-latest",
+        "model": "gemini-3-flash-preview",
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
         "api_key_env": "GEMINI_API_KEY"
       },
       {
@@ -19,7 +24,7 @@
       "ar"
     ],
     "throttle_sec": 0,
-    "analysis_concurrency": 2,
+    "analysis_concurrency": 3,
     "enrichment_concurrency": 2
   },
   "processing": {
