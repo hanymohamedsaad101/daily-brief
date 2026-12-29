@@ -1,0 +1,37 @@
+name: Probe feeds
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe candidate feeds
+        run: |
+          set +e
+          probe() {
+            out=$(curl -sSL -m 25 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122 Safari/537.36' -H 'Accept: application/rss+xml,application/xml,application/json;q=0.9,*/*;q=0.8' -w '\nHTTPCODE:%{http_code}|TYPE:%{content_type}' "$1")
+            meta=$(printf '%s' "$out" | tail -1)
+            items=$(printf '%s' "$out" | grep -o -E '<item[ >]|<entry[ >]' | wc -l)
+            bytes=$(printf '%s' "$out" | wc -c)
+            echo "RESULT $1 :: $meta items=$items bytes=$bytes"
+          }
+          probe "https://www.almasryalyoum.com/rss"
+          probe "https://www.elwatannews.com/rss"
+          probe "https://www.ahram.org.eg/rss"
+          probe "https://gate.ahram.org.eg/rss"
+          probe "https://enterprise.news/feed/"
+          probe "https://www.dailynewsegypt.com/feed/"
+          probe "https://www.egypttoday.com/rss"
+          probe "https://unjobs.org/duty_stations/egypt/rss"
+          probe "https://reliefweb.int/jobs/rss.xml?advanced-search=%28PC68%29"
+          probe "https://reliefweb.int/updates/rss.xml?advanced-search=%28PC68%29"
+          probe "https://api.reliefweb.int/v1/jobs?appname=horizon-daily-brief&filter[field]=country&filter[value]=Egypt&limit=5&sort[]=date:desc&profile=list"
+          probe "https://api.reliefweb.int/v1/reports?appname=horizon-daily-brief&filter[field]=country&filter[value]=Egypt&limit=5&sort[]=date:desc&profile=list"
+          probe "https://www.grantwatch.com/feed/"
+          probe "https://ec.europa.eu/info/funding-tenders/opportunities/data/referenceData/grantsTenders.rss"
+          probe "https://www.ifrc.org/rss"
+          probe "https://www.giz.de/en/rss.xml"
+          probe "https://aics.gov.it/feed/"
+          set -e
