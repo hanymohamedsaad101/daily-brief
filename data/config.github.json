@@ -16,7 +16,9 @@
     ],
     "temperature": 0.2,
     "max_tokens": 3000,
-    "languages": ["ar"],
+    "languages": [
+      "ar"
+    ],
     "throttle_sec": 2,
     "analysis_concurrency": 1,
     "enrichment_concurrency": 1
@@ -74,7 +76,7 @@
       "query": "الجمعيات الأهلية",
       "language": "ar",
       "country": "EG",
-      "max_results": 30,
+      "max_results": 10,
       "category": "ngo",
       "profile": "ngo-eg"
     }
@@ -83,7 +85,9 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 7,
-    "profile_order": ["ngo-eg"]
+    "max_items": 4,
+    "profile_order": [
+      "ngo-eg"
+    ]
   }
 }

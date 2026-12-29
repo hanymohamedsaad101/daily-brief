@@ -58,6 +58,17 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: cp data/config.github.json data/config.json
 
+      - name: Check Groq connectivity
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          set +e
+          echo "--- getent"; getent ahosts api.groq.com | head -6
+          echo "--- curl v4"; curl -4 -sS -m 20 -o /dev/null -w '%{http_code} %{time_total}s\n' https://api.groq.com/openai/v1/models -H "Authorization: Bearer $GROQ_API_KEY"
+          echo "--- curl default"; curl -sS -m 20 -o /dev/null -w '%{http_code} %{time_total}s\n' https://api.groq.com/openai/v1/models -H "Authorization: Bearer $GROQ_API_KEY"
+          set -e
+
       - name: Run Horizon
         if: steps.gate.outputs.run == 'true'
         env:
