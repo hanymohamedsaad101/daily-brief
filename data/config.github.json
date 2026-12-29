@@ -79,6 +79,12 @@
       "max_results": 10,
       "category": "ngo",
       "profile": "ngo-eg"
+    },
+    "hackernews": {
+      "enabled": false,
+      "fetch_top_stories": 0,
+      "min_score": 0,
+      "profile": "ngo-eg"
     }
   },
   "collection": {

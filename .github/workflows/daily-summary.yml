@@ -63,11 +63,28 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
-          set +e
-          echo "--- getent"; getent ahosts api.groq.com | head -6
-          echo "--- curl v4"; curl -4 -sS -m 20 -o /dev/null -w '%{http_code} %{time_total}s\n' https://api.groq.com/openai/v1/models -H "Authorization: Bearer $GROQ_API_KEY"
-          echo "--- curl default"; curl -sS -m 20 -o /dev/null -w '%{http_code} %{time_total}s\n' https://api.groq.com/openai/v1/models -H "Authorization: Bearer $GROQ_API_KEY"
-          set -e
+          uv run python - <<'PYEOF'
+          import os, socket, httpx
+          key = os.environ.get("GROQ_API_KEY", "")
+          print("key length:", len(key), "starts:", key[:4], "endswith newline:", key.endswith("\n"))
+          try:
+              ip = socket.gethostbyname("api.groq.com")
+              print("dns:", ip)
+              s = socket.create_connection((ip, 443), timeout=10)
+              print("tcp 443: ok")
+              s.close()
+          except Exception as e:
+              print("net EXC:", type(e).__name__, str(e)[:200])
+          try:
+              r = httpx.post("https://api.groq.com/openai/v1/chat/completions",
+                             headers={"Authorization": "Bearer " + key},
+                             json={"model": "openai/gpt-oss-120b",
+                                   "messages": [{"role": "user", "content": "hi"}],
+                                   "max_tokens": 8}, timeout=30)
+              print("http:", r.status_code, r.text[:200])
+          except Exception as e:
+              print("http EXC:", type(e).__name__, str(e)[:300], "| cause:", repr(getattr(e, "__cause__", None))[:300])
+          PYEOF
 
       - name: Run Horizon
         if: steps.gate.outputs.run == 'true'
