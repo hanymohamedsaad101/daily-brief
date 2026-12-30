@@ -19,7 +19,7 @@
     "languages": [
       "ar"
     ],
-    "throttle_sec": 2,
+    "throttle_sec": 7,
     "analysis_concurrency": 1,
     "enrichment_concurrency": 1
   },
@@ -28,23 +28,23 @@
     "default_profile": "ngo-eg",
     "profile_settings": {
       "ngo-eg": {
-        "threshold": 7.0,
+        "threshold": 6.5,
         "topic_dedup": true
       },
       "jobs-eg": {
-        "threshold": 7.0,
+        "threshold": 6.5,
         "topic_dedup": true
       },
       "grants": {
-        "threshold": 7.0,
+        "threshold": 6.5,
         "topic_dedup": true
       },
       "big-ngos": {
-        "threshold": 7.0,
+        "threshold": 6.5,
         "topic_dedup": true
       },
       "policy-eg": {
-        "threshold": 7.0,
+        "threshold": 6.5,
         "topic_dedup": true
       }
     }
@@ -91,14 +91,6 @@
         "profile": "jobs-eg"
       },
       {
-        "name": "FundsforNGOs",
-        "url": "https://fundsforngos.org/feed/",
-        "enabled": true,
-        "category": "grants",
-        "profile": "grants",
-        "content_extractor": "trafilatura"
-      },
-      {
         "name": "منح الجمعيات الأهلية",
         "url": "https://news.google.com/rss/search?q=%28%D9%85%D9%86%D8%AD%20OR%20%D8%AA%D9%85%D9%88%D9%8A%D9%84%29%20%28%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D9%8A%D8%A7%D8%AA%20OR%20%22%D8%A7%D9%84%D9%85%D8%AC%D8%AA%D9%85%D8%B9%20%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%22%29%20when%3A2d&hl=ar&gl=EG&ceid=EG:ar",
         "enabled": true,
@@ -114,7 +106,7 @@
       },
       {
         "name": "قرارات وزارة التضامن",
-        "url": "https://news.google.com/rss/search?q=%22%D9%88%D8%B2%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B6%D8%A7%D9%85%D9%86%20%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%22%20%28%D9%82%D8%B1%D8%A7%D8%B1%20OR%20%D9%82%D8%A7%D9%86%D9%88%D9%86%20OR%20%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%29%20when%3A2d&hl=ar&gl=EG&ceid=EG:ar",
+        "url": "https://news.google.com/rss/search?q=%22%D9%88%D8%B2%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B6%D8%A7%D9%85%D9%86%20%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%22%20%28%D9%82%D8%B1%D8%A7%D8%B1%20OR%20%D9%82%D8%A7%D9%86%D9%88%D9%86%20OR%20%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%29%20when%3A1d&hl=ar&gl=EG&ceid=EG:ar",
         "enabled": true,
         "category": "policy",
         "profile": "policy-eg"
@@ -125,7 +117,7 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 10,
+    "max_items": 8,
     "group_by": "profile",
     "profile_order": [
       "jobs-eg",

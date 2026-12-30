@@ -1,16 +1,37 @@
 {
   "id": "jobs-eg",
   "name": "NGO sector jobs in Egypt",
-  "display_names": { "ar": "وظائف" },
+  "display_names": {
+    "ar": "وظائف"
+  },
   "match": "match.md",
   "analysis": "analysis.md",
-  "content": { "analysis_max_chars": 1500, "enrichment_max_chars": 6000, "sampling": "prefix" },
+  "content": {
+    "analysis_max_chars": 900,
+    "enrichment_max_chars": 6000,
+    "sampling": "prefix"
+  },
   "enrichment": {
     "prompt": "enrichment.md",
     "blocks": [
-      { "id": "summary", "type": "section", "tools": [], "primary": true },
-      { "id": "requirements", "type": "section", "tools": [], "optional": true },
-      { "id": "apply", "type": "section", "tools": [], "optional": true }
+      {
+        "id": "summary",
+        "type": "section",
+        "tools": [],
+        "primary": true
+      },
+      {
+        "id": "requirements",
+        "type": "section",
+        "tools": [],
+        "optional": true
+      },
+      {
+        "id": "apply",
+        "type": "section",
+        "tools": [],
+        "optional": true
+      }
     ]
   }
 }
