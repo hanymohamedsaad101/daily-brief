@@ -2,8 +2,10 @@ name: Daily brief
 
 on:
   schedule:
-    # Egypt is UTC+2 in winter and UTC+3 in summer. Two triggers fire and the
-    # first step keeps only the one that lands at 07:00 in Cairo.
+    # Egypt is UTC+2 in winter and UTC+3 in summer: 05:00 UTC is 07:00 in winter,
+    # 04:00 UTC is 07:00 in summer. GitHub delays scheduled runs by minutes to
+    # about an hour, so the first step only checks whether today's brief is
+    # already published instead of matching the clock exactly.
     - cron: '0 4 * * *'
     - cron: '0 5 * * *'
   workflow_dispatch:
@@ -19,17 +21,16 @@ jobs:
       contents: write
 
     steps:
-      - name: Keep only the 07:00 Cairo run
+      - name: Decide whether to run today
         id: gate
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            H=$(TZ=Africa/Cairo date +%H)
-            echo "Cairo hour now: $H"
-            if [ "$H" = "07" ]; then
-              echo "run=true" >> "$GITHUB_OUTPUT"
-            else
-              echo "run=false" >> "$GITHUB_OUTPUT"
-            fi
+          TODAY=$(TZ=Africa/Cairo date +%F)
+          URL="https://hanymohamedsaad101.github.io/daily-brief/${TODAY:0:4}/${TODAY:5:2}/${TODAY:8:2}/summary-ar.html"
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' -m 20 "$URL" || echo 000)
+          echo "Cairo date: $TODAY | today's page: $URL | HTTP $CODE"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$CODE" = "200" ]; then
+            echo "Today's brief is already published; skipping this run."
+            echo "run=false" >> "$GITHUB_OUTPUT"
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
