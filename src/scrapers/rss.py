@@ -83,6 +83,15 @@ def _redact_feed_error(exc: Exception, raw_urls: List[str], safe_url: str) -> st
     return f"{type(exc).__name__}: {message}"
 
 
+def _is_site_root(url: str) -> bool:
+    """Whether a link is a site's front page rather than an article.
+
+    Google News searches sometimes return the publisher's home page as an entry;
+    there is no article text there and nothing worth analyzing.
+    """
+    return urlsplit(url).path in ("", "/")
+
+
 def _link_entries(response: httpx.Response, base_url: str, entries: list) -> list:
     """Resolve relative document bases without changing entry identity or content."""
     location = response.headers.get("content-location", "")
@@ -243,6 +252,10 @@ class RSSScraper(BaseScraper):
                         )
                         if resolved:
                             item_url = resolved
+
+                if _is_site_root(item_url):
+                    logger.info("Skipping %s entry pointing at a site front page", source.name)
+                    continue
 
                 content = None
                 if not link_missing and source.content_extractor and self._extractors:

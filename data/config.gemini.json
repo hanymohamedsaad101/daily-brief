@@ -33,23 +33,23 @@
     "default_profile": "ngo-eg",
     "profile_settings": {
       "ngo-eg": {
-        "threshold": 6.5,
+        "threshold": 5.0,
         "topic_dedup": true
       },
       "jobs-eg": {
-        "threshold": 6.5,
+        "threshold": 5.0,
         "topic_dedup": true
       },
       "grants": {
-        "threshold": 6.5,
+        "threshold": 5.0,
         "topic_dedup": true
       },
       "big-ngos": {
-        "threshold": 6.5,
+        "threshold": 5.0,
         "topic_dedup": true
       },
       "policy-eg": {
-        "threshold": 6.5,
+        "threshold": 5.0,
         "topic_dedup": true
       }
     }
