@@ -158,7 +158,7 @@ LABELS = {
         ),
     },
     "ar": {
-        "header": "نشرة Horizon اليومية",
+        "header": "النشرة اليومية",
         "source": "المصدر",
         "background": "الخلفية",
         "discussion": "النقاش",

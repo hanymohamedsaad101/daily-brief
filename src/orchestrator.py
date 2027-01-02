@@ -12,6 +12,7 @@ from .cli.icons import get_icons
 from .cli.summary import RunSummary
 from .models import Config, ContentItem
 from .storage.manager import StorageManager
+from .services.pages import save_run_diagnostics
 from .services.publisher import DigestPublisher
 from .scrapers.collector import FetchReport, SourceCollector, sub_source_label
 from .ai.client import AIClient, create_ai_client
@@ -108,6 +109,7 @@ class HorizonOrchestrator:
 
             selected = await self.select_digest_items(analyzed_items)
             summary.add("Selection", f"{len(selected.items):,} selected")
+            self._save_run_diagnostics(analyzed_items, selected.items)
             self._print_selection(selected.items)
             enrichment = await self.enrich_items(selected.items)
             summary.batch("Enrichment", enrichment.succeeded_count, len(selected.items))
@@ -129,6 +131,38 @@ class HorizonOrchestrator:
             raise
 
         summary.finish()
+
+    def _save_run_diagnostics(
+        self, analyzed: List[ContentItem], selected: List[ContentItem]
+    ) -> None:
+        """Record every analyzed item's score, so a short digest can be explained later."""
+        chosen = {id(item) for item in selected}
+        rows = []
+        for item in analyzed:
+            processing = item.processing
+            analysis = processing.analysis if processing else None
+            profile = processing.classification.profile if processing and processing.classification else None
+            rows.append({
+                "score": analysis.score if analysis else None,
+                "profile": profile,
+                "content_chars": len(item.content or ""),
+                "selected": id(item) in chosen,
+                "title": item.title,
+                "url": item.url,
+            })
+        rows.sort(key=lambda row: (row["score"] is None, -(row["score"] or 0)))
+        try:
+            save_run_diagnostics({
+                "date": datetime.now(timezone.utc).date().isoformat(),
+                "analyzed": len(rows),
+                "selected": len(selected),
+                "items": rows,
+            })
+        except OSError as exc:
+            self.console.print(
+                f"{self.icons['warning']} Could not write run diagnostics: {exc}\n",
+                style="yellow", markup=False,
+            )
 
     def _print_selection(self, items: List[ContentItem]) -> None:
         counts = Counter(f"{item.source_type.value}/{sub_source_label(item)}" for item in items)

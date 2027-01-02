@@ -16,6 +16,7 @@ import feedparser
 
 from .base import URL_IS_FALLBACK_KEY, BaseScraper, FetchResult
 from .feed import validate_feed
+from .google_news_links import google_news_article_id, resolve_google_news_url
 from .. import __version__
 from ..common.html import feed_field, feed_text
 from ..common.retry import retry_after_seconds
@@ -122,6 +123,8 @@ class RSSScraper(BaseScraper):
         """
         super().__init__({"sources": sources}, http_client)
         self._extractors = extractors
+        # One resolution per Google News article for the whole run.
+        self._google_news_cache: dict[str, str | None] = {}
 
     async def fetch(self, since: datetime) -> FetchResult:
         """Fetch RSS feed items.
@@ -232,6 +235,14 @@ class RSSScraper(BaseScraper):
                 else:
                     link = link_entry.get("link") or raw_link
                     item_url = urljoin(link_base, link)
+                    if google_news_article_id(item_url) is not None:
+                        # Google News links redirect in JavaScript, so the extractor
+                        # would see no article text; the publisher URL is readable.
+                        resolved = await resolve_google_news_url(
+                            self.client, item_url, cache=self._google_news_cache
+                        )
+                        if resolved:
+                            item_url = resolved
 
                 content = None
                 if not link_missing and source.content_extractor and self._extractors:
