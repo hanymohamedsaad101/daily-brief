@@ -148,7 +148,7 @@ class HorizonOrchestrator:
                 "content_chars": len(item.content or ""),
                 "selected": id(item) in chosen,
                 "title": item.title,
-                "url": item.url,
+                "url": str(item.url),
             })
         rows.sort(key=lambda row: (row["score"] is None, -(row["score"] or 0)))
         try:
@@ -158,7 +158,7 @@ class HorizonOrchestrator:
                 "selected": len(selected),
                 "items": rows,
             })
-        except OSError as exc:
+        except Exception as exc:  # diagnostics must never fail a run
             self.console.print(
                 f"{self.icons['warning']} Could not write run diagnostics: {exc}\n",
                 style="yellow", markup=False,

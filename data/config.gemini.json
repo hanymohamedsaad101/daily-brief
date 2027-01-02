@@ -24,7 +24,7 @@
     "languages": [
       "ar"
     ],
-    "throttle_sec": 7,
+    "throttle_sec": 12,
     "analysis_concurrency": 1,
     "enrichment_concurrency": 1
   },

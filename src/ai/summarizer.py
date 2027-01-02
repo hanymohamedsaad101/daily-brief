@@ -224,7 +224,7 @@ class DailySummarizer:
 
         header = (
             f"# {labels['header']} - {date}\n\n"
-            f"> {labels['selected_items'].format(total=total_fetched, selected=len(items))}\n\n"
+            f"{labels['selected_items'].format(total=total_fetched, selected=len(items))}\n\n"
             "---\n\n"
         )
 
@@ -445,6 +445,6 @@ class DailySummarizer:
         """Generate summary when no high-scoring items were found."""
         return (
             f"# {labels['header']} - {date}\n\n"
-            f"> {labels['empty_analyzed'].format(total=total_fetched)}\n\n"
+            f"{labels['empty_analyzed'].format(total=total_fetched)}\n\n"
             + labels["empty_body"]
         )
